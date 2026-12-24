@@ -5,3 +5,15 @@ version = 4
 [[package]]
 name = "kwark"
 version = "0.1.0"
+
+[[package]]
+name = "kwark-buffer"
+version = "0.1.0"
+
+[[package]]
+name = "kwark-command"
+version = "0.1.0"
+
+[[package]]
+name = "kwark-text"
+version = "0.1.0"

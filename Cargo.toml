@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["kwark"]
+members = ["kwark", "kwark-buffer", "kwark-command", "kwark-text"]
 
 [workspace.package]
 version = "0.1.0"
