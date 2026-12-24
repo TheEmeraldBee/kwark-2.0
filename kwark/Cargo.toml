@@ -5,6 +5,9 @@ license.workspace = true
 edition.workspace = true
 
 [dependencies]
+kwark-core.workspace = true
+kwark-buffer.workspace = true
+kwark-ui.workspace = true
 
 [lints]
 workspace = true

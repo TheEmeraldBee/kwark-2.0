@@ -1,0 +1,11 @@
+[package]
+name = "kwark-core"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+kwark-buffer.workspace = true
+
+[lints]
+workspace = true
