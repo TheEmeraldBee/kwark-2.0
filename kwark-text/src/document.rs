@@ -2,6 +2,8 @@
 //! as well as [`Edit`], which is used to apply
 //! (and reverse) edits on a document.
 
+use std::ops::Range;
+
 /// The text and history storage for a text-buffer
 ///
 /// Clamps all edits to be no-ops, or clamp ranges into a valid range so that nothing can fail.
@@ -64,6 +66,27 @@ impl Document {
             }
         }
     }
+
+    /// Returns the underlying text-structure (rope)
+    /// in order to access fine operations
+    /// on the text buffer
+    ///
+    /// Once you use this function,
+    /// it is on the developer using this to avoid
+    /// causing panics from inside of ropey.
+    #[must_use]
+    pub fn rope(&self) -> &ropey::Rope {
+        &self.rope
+    }
+
+    /// Slices the underlying text and returns a valid string for it.
+    ///
+    /// Returns an empty string if out of bounds, and clamps the range when possible
+    pub fn slice(&self, range: Range<usize>) -> impl Iterator<Item = &str> {
+        let clamped_start = (range.start).min(self.rope.len_chars());
+        let clamped_end = (range.end).min(self.rope.len_chars());
+        self.rope.slice(clamped_start..clamped_end).chunks()
+    }
 }
 
 /// A single edit that can be applied to a buffer
@@ -89,7 +112,7 @@ pub enum Edit {
 }
 
 #[cfg(test)]
-mod test {
+mod tests {
     use super::*;
 
     #[test]
