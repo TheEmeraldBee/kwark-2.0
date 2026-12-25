@@ -47,8 +47,7 @@ pub struct Editor<S> {
 }
 
 /// The "context" of the editor. This is the core state, meaning that
-/// it contains everything required for the minimal-version (the real)
-/// of the framework to function.
+/// it contains everything required for the framework to function.
 pub struct Context {
     /// Whether or not the editor should continue running at the end of this frame.
     pub running: bool,

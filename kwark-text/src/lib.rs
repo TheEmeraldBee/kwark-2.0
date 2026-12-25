@@ -4,7 +4,7 @@
 //!
 //! Implements a basic history system as well to allow for undo and redo
 
-use std::ops::Range;
+use std::{io, ops::Range, path::PathBuf};
 
 use crate::document::{Document, Edit};
 
@@ -41,6 +41,26 @@ pub struct TextBuffer {
 }
 
 impl TextBuffer {
+    /// Opens the file for the path, and builds a new text buffer for it.
+    ///
+    /// # Errors
+    ///
+    /// Fails when opening the file fails, or reading the text into the rope fails.
+    pub fn from_path(path: impl Into<PathBuf>) -> io::Result<Self> {
+        let path = path.into();
+
+        let path_text = path.display().to_string();
+
+        let reader = std::fs::File::open(path)?;
+
+        Ok(Self {
+            doc: Document::from_reader(reader)?,
+            path: path_text,
+
+            ..Default::default()
+        })
+    }
+
     /// Retrieves the current path for the buffer
     #[must_use]
     pub fn path(&self) -> &str {

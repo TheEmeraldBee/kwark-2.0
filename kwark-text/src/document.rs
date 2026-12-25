@@ -2,7 +2,10 @@
 //! as well as [`Edit`], which is used to apply
 //! (and reverse) edits on a document.
 
-use std::ops::Range;
+use std::{
+    io::{self, Read},
+    ops::Range,
+};
 
 /// The text and history storage for a text-buffer
 ///
@@ -25,6 +28,17 @@ impl Document {
         Self {
             rope: ropey::Rope::new(),
         }
+    }
+
+    /// Reads all text from the passed reader, and builds a new `Document` out of it.
+    ///
+    /// # Errors
+    ///
+    /// Fails when ropey fails to build the Rope from the reader.
+    pub fn from_reader(reader: impl Read) -> io::Result<Self> {
+        Ok(Self {
+            rope: ropey::Rope::from_reader(reader)?,
+        })
     }
 
     /// Runs a given edit, and returns the inverse of it.
