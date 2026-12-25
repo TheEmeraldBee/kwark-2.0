@@ -9,3 +9,4 @@ publish = false
 kwark.workspace = true
 
 [lints]
+workspace = true

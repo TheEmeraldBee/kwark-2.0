@@ -1,3 +1,6 @@
+examples:
+    cargo selector
+
 bacon:
     bacon clippy-all
 

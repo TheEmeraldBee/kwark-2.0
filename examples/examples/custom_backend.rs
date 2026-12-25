@@ -1,6 +1,10 @@
+//! This example contains information on how to build a basic custom backend
+//! for kwark. This example builds our a basic stdout backend for a simple editor.
+#![allow(clippy::wildcard_imports)]
+
 use std::io::{self, Write};
 
-use kwark::*;
+use kwark::{state::State, *};
 
 /// A basic `stdout` IO printing backend
 pub struct PrintBackend;
@@ -68,5 +72,5 @@ fn main() {
             // Exit with a failure code
             std::process::exit(1);
         }
-    };
+    }
 }

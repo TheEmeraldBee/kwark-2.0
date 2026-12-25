@@ -4,39 +4,18 @@
 
 use kwark_buffer::BufferStorage;
 
-/// A Plugin is a single piece of data that can be inserted into an editor with some state and register code.
-pub trait Plugin {
-    /// The State that this plugin keeps. If it doesn't need any, use `()`
-    type State;
+use crate::{
+    command::{Command, CommandResult},
+    state::State,
+};
 
-    /// Given the plugin, return the starting state of the Plugin.
-    fn create_state(&mut self) -> Self::State;
+pub mod command;
 
-    /// Registers anything needed in the core of the editor into the editor.
-    fn register(&mut self, cx: &mut Context);
-}
+/// Contains code required to extend user-defined states with your own types
+pub mod plugin;
 
-/// Whether or not a given State contains (has) a given plugin's required state.
-///
-/// Should be used by plugins that must have state when registering commands or similar.
-///
-/// Having this allows `kwark` to build out your state using pre-defined types that you can't accidentally mis-name or mis-understand.
-pub trait Has<P: Plugin> {
-    /// Retrieves the state as an immutable reference
-    fn retrieve(&self) -> &P::State;
-
-    /// Retrieves the state as a mutable reference
-    fn retrieve_mut(&mut self) -> &mut P::State;
-}
-
-/// This is the core State trait that tells your editor how to initialize your custom state into the framework.
-pub trait State {
-    /// Create a new state type for the editor
-    fn init() -> Self;
-
-    /// Register any required components for the state into the editor's Context
-    fn register(&mut self, cx: &mut Context);
-}
+/// Contains code required to handle user-defined states
+pub mod state;
 
 /// The core Editor type that stores any state required for the entire editor to function through it's entire run loop
 pub struct Editor<S> {
@@ -54,6 +33,9 @@ pub struct Context {
 
     /// The storage for all buffers in the current editor.
     pub buffers: BufferStorage,
+
+    /// The active (focused) buffer key for the editor
+    pub active_key: Option<String>,
 }
 
 impl Context {
@@ -62,9 +44,12 @@ impl Context {
         Self {
             running: true,
             buffers: BufferStorage::default(),
+            active_key: None,
         }
     }
 }
+
+// State-specific implementations
 
 impl<S: State> Editor<S> {
     /// Given the state type, initialize the editor and prepare it for running
@@ -77,4 +62,11 @@ impl<S: State> Editor<S> {
     }
 }
 
-impl<S> Editor<S> {}
+// Non-state specific implementations
+
+impl<S> Editor<S> {
+    /// Handles a passed command through the editor directly.
+    pub fn handle(&mut self, mut command: impl Command<S>) -> CommandResult {
+        command.handle(&mut self.cx, &mut self.state)
+    }
+}

@@ -23,10 +23,6 @@ name = "kwark-buffer"
 version = "0.1.0"
 
 [[package]]
-name = "kwark-command"
-version = "0.1.0"
-
-[[package]]
 name = "kwark-core"
 version = "0.1.0"
 dependencies = [
