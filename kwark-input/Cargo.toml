@@ -1,0 +1,11 @@
+[package]
+name = "kwark-input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror = "2.0.24"
+
+[lints]
+workspace = true
