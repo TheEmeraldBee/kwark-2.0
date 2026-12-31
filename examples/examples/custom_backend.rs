@@ -4,7 +4,12 @@
 
 use std::io::{self, Write};
 
-use kwark::*;
+use kwark::{
+    command::{BufferCommand, CommandResult, OnBuffer},
+    commands::Quit,
+    text::{TextBuffer, commands::Insert},
+    *,
+};
 
 /// A basic `stdout` IO printing backend
 pub struct PrintBackend;
@@ -36,6 +41,24 @@ impl<S> Backend<S> for PrintBackend {
                 editor.cx.running = false;
             }
 
+            let key = match text.parse::<Input>() {
+                Ok(key) => key,
+                Err(e) => {
+                    eprintln!("Failed to parse input to keycode due to error: {e}");
+                    continue;
+                }
+            };
+
+            match editor.input.press(key) {
+                PressResult::Done(e) => {
+                    if let CommandResult::Failure(e) = e.handle(&mut editor.cx, &mut editor.state) {
+                        eprintln!("Failed to handle command due to error: {e}");
+                    }
+                }
+                PressResult::Step => println!("Input Recieved, In Chord"),
+                PressResult::Fail => println!("Input Recieved, Nothing Done"),
+            }
+
             // In every case, print a message
             println!("Recieved message: {text}");
         }
@@ -44,13 +67,58 @@ impl<S> Backend<S> for PrintBackend {
     }
 }
 
+struct PrintBuffer;
+
+impl<S> BufferCommand<S> for PrintBuffer {
+    type Buffer = TextBuffer;
+    fn handle(&self, buf: &mut Self::Buffer, _state: &mut S) -> CommandResult {
+        println!("{}", buf.slice(0..usize::MAX).collect::<String>());
+
+        CommandResult::Success
+    }
+}
+
 // Very basic, non-useful state type
 #[state]
-struct MyState {}
+struct MyState {
+    #[plugin]
+    text: text::plugin::TextBufferPlugin,
+}
 
 fn main() {
     // Create the editor
     let mut editor = Editor::<MyState>::init();
+
+    let buf = TextBuffer::from_path("./Cargo.toml").unwrap();
+
+    editor.cx.active_key = Some(buf.key());
+
+    editor.cx.buffers.insert(buf);
+
+    editor
+        .input
+        .global()
+        .bind(&["q", "q"], Box::new(Quit), None)
+        .unwrap();
+
+    editor
+        .input
+        .global()
+        .bind(
+            &["i"],
+            Box::new(OnBuffer(Insert {
+                pos: 0,
+                text: "hello, world".into(),
+            })),
+            None,
+        )
+        .unwrap();
+
+    editor
+        .input
+        .global()
+        .bind(&["p"], Box::new(OnBuffer(PrintBuffer)), None)
+        .unwrap();
 
     match kwark::run(PrintBackend, &mut editor) {
         Ok(()) => {

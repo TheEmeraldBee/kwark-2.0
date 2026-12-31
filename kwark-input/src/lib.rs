@@ -55,6 +55,7 @@ impl Mode {
 
 /// The result of pressing a new key in the system
 #[derive(Copy, Clone, Debug)]
+#[must_use]
 pub enum PressResult<'a, E> {
     /// The press fully resolved to an event
     Done(&'a E),
@@ -142,7 +143,10 @@ impl<E> InputState<E> {
         }
 
         match self.global_tree.follow(&self.cur_input) {
-            FollowResult::Event(event, _) => PressResult::Done(event),
+            FollowResult::Event(event, _) => {
+                self.cur_input.clear();
+                PressResult::Done(event)
+            }
             FollowResult::Node { .. } => PressResult::Step,
             FollowResult::Fail => {
                 self.cur_input.clear();

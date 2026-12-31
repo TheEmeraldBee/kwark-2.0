@@ -10,6 +10,9 @@ use crate::document::{Document, Edit};
 
 pub mod document;
 
+pub mod commands;
+pub mod plugin;
+
 /// A list of changes that could be applied to revert another change
 #[derive(Default, Debug, Clone)]
 pub struct ChangeSet {

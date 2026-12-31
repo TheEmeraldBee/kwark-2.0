@@ -187,7 +187,7 @@ impl<E> InputTree<E> {
         &mut self,
         keys: &[&str],
         event: E,
-        desc: Option<impl Into<String>>,
+        desc: Option<&str>,
     ) -> Result<&mut Self, InputParseError> {
         let keys = keys
             .iter()

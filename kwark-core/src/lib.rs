@@ -2,7 +2,7 @@
 //!
 //! This contains Plugins, the Editor type, and everything needed to "complete" an editor **without** an actual UI
 
-use kwark_buffer::BufferStorage;
+use kwark_buffer::{BufferKey, BufferStorage};
 use kwark_input::InputState;
 
 use crate::{
@@ -11,6 +11,7 @@ use crate::{
 };
 
 pub mod command;
+pub mod commands;
 
 /// Contains code required to extend user-defined states with your own types
 pub mod plugin;
@@ -40,7 +41,7 @@ pub struct Context {
     pub buffers: BufferStorage,
 
     /// The active (focused) buffer key for the editor
-    pub active_key: Option<String>,
+    pub active_key: Option<BufferKey>,
 }
 
 impl Context {
@@ -76,7 +77,7 @@ impl<S: State> Editor<S> {
 
 impl<S> Editor<S> {
     /// Handles a passed command through the editor directly.
-    pub fn handle(&mut self, mut command: impl Command<S>) -> CommandResult {
+    pub fn handle(&mut self, command: &dyn Command<S>) -> CommandResult {
         command.handle(&mut self.cx, &mut self.state)
     }
 }

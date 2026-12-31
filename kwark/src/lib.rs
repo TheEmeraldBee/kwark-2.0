@@ -11,9 +11,11 @@
 
 pub use kwark_buffer::*;
 pub use kwark_core::*;
+pub use kwark_input::*;
+pub use kwark_macros::*;
 pub use kwark_ui::*;
 
-pub use kwark_macros::*;
+pub use kwark_text as text;
 
 /// Runs the given editor with the given backend
 ///

@@ -15,7 +15,9 @@ version = "0.1.0"
 dependencies = [
  "kwark-buffer",
  "kwark-core",
+ "kwark-input",
  "kwark-macros",
+ "kwark-text",
  "kwark-ui",
 ]
 
@@ -52,6 +54,7 @@ name = "kwark-text"
 version = "0.1.0"
 dependencies = [
  "kwark-buffer",
+ "kwark-core",
  "ropey",
 ]
 

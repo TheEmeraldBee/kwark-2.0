@@ -19,5 +19,5 @@ pub trait Command<S> {
     /// Handle the command with the given buffer storage, context, and state.
     ///
     /// Returns `true` if the command applied something, and `false` otherwise
-    fn handle(&mut self, context: &mut Context, state: &mut S) -> CommandResult;
+    fn handle(&self, context: &mut Context, state: &mut S) -> CommandResult;
 }
