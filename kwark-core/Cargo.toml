@@ -6,6 +6,7 @@ edition.workspace = true
 
 [dependencies]
 kwark-buffer.workspace = true
+kwark-input.workspace = true
 
 [lints]
 workspace = true

@@ -1,4 +1,4 @@
-//! Defines Modes, the `InputTree`, and `InputState` systems in order to handle user-input
+//! Defines the `InputTree` type in order to turn user-input into a followable & bindable tree
 
 use crate::{InputParseError, key::Input};
 
@@ -149,6 +149,7 @@ impl<E> Node<E> {
 }
 
 /// A single input tree, that can be registered to, update, and deleted from.
+#[derive(Debug)]
 pub struct InputTree<E> {
     root: Node<E>,
 }

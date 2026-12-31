@@ -3,6 +3,7 @@
 //! This contains Plugins, the Editor type, and everything needed to "complete" an editor **without** an actual UI
 
 use kwark_buffer::BufferStorage;
+use kwark_input::InputState;
 
 use crate::{
     command::{Command, CommandResult},
@@ -34,6 +35,8 @@ pub struct Context {
     /// The storage for all buffers in the current editor.
     pub buffers: BufferStorage,
 
+    pub input: InputState<Box<dyn Command>>,
+
     /// The active (focused) buffer key for the editor
     pub active_key: Option<String>,
 }
@@ -44,6 +47,7 @@ impl Context {
         Self {
             running: true,
             buffers: BufferStorage::default(),
+            input: kwark_input::InputState::default(),
             active_key: None,
         }
     }

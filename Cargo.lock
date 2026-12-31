@@ -27,6 +27,7 @@ name = "kwark-core"
 version = "0.1.0"
 dependencies = [
  "kwark-buffer",
+ "kwark-input",
 ]
 
 [[package]]
