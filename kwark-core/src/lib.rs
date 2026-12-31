@@ -60,10 +60,14 @@ impl<S: State> Editor<S> {
     /// Given the state type, initialize the editor and prepare it for running
     #[must_use]
     pub fn init() -> Self {
+        let mut cx = Context::new();
+
+        let state = S::init(&mut cx);
+
         Self {
-            state: S::init(),
+            state,
             input: InputState::default(),
-            cx: Context::new(),
+            cx,
         }
     }
 }

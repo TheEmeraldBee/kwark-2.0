@@ -4,7 +4,7 @@
 
 use std::io::{self, Write};
 
-use kwark::{state::State, *};
+use kwark::*;
 
 /// A basic `stdout` IO printing backend
 pub struct PrintBackend;
@@ -45,18 +45,8 @@ impl<S> Backend<S> for PrintBackend {
 }
 
 // Very basic, non-useful state type
+#[state]
 struct MyState {}
-
-impl State for MyState {
-    fn init() -> Self {
-        // Just create the struct
-        Self {}
-    }
-
-    fn register(&mut self, _cx: &mut Context) {
-        // Nothing to register
-    }
-}
 
 fn main() {
     // Create the editor

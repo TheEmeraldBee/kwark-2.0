@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["examples", "kwark", "kwark-buffer", "kwark-core", "kwark-input", "kwark-text", "kwark-ui"]
+members = ["examples", "kwark", "kwark-buffer", "kwark-core", "kwark-input", "kwark-macros", "kwark-text", "kwark-ui"]
 
 [workspace.package]
 version = "0.1.0"
@@ -13,6 +13,7 @@ kwark = { path = "./kwark", version = "0.1.0" }
 kwark-buffer = { path = "./kwark-buffer", version = "0.1.0" }
 kwark-core = { path = "./kwark-core", version = "0.1.0" }
 kwark-input = { path = "./kwark-input", version = "0.1.0" }
+kwark-macros = { path = "./kwark-macros", version = "0.1.0" }
 kwark-ui = { path = "./kwark-ui", version = "0.1.0" }
 
 [workspace.lints]

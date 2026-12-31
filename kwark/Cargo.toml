@@ -8,6 +8,7 @@ edition.workspace = true
 kwark-core.workspace = true
 kwark-buffer.workspace = true
 kwark-ui.workspace = true
+kwark-macros.workspace = true
 
 [lints]
 workspace = true
