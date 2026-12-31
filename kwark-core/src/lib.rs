@@ -22,6 +22,10 @@ pub mod state;
 pub struct Editor<S> {
     /// The "user"/macro defined state that the user can access, and all plugins will reference.
     pub state: S,
+
+    /// The user-input state of the editor
+    pub input: InputState<Box<dyn Command<S>>>,
+
     /// The "context", or core state of the editor
     pub cx: Context,
 }
@@ -35,8 +39,6 @@ pub struct Context {
     /// The storage for all buffers in the current editor.
     pub buffers: BufferStorage,
 
-    pub input: InputState<Box<dyn Command>>,
-
     /// The active (focused) buffer key for the editor
     pub active_key: Option<String>,
 }
@@ -47,7 +49,6 @@ impl Context {
         Self {
             running: true,
             buffers: BufferStorage::default(),
-            input: kwark_input::InputState::default(),
             active_key: None,
         }
     }
@@ -61,6 +62,7 @@ impl<S: State> Editor<S> {
     pub fn init() -> Self {
         Self {
             state: S::init(),
+            input: InputState::default(),
             cx: Context::new(),
         }
     }

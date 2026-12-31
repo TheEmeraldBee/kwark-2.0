@@ -63,7 +63,7 @@ impl Display for Key {
                 Key::Delete => "delete".to_string(),
                 Key::Insert => "insert".to_string(),
                 Key::Esc => "esc".to_string(),
-                Key::F(i) => format!("f{}", i),
+                Key::F(i) => format!("f{i}"),
                 Key::Char(c) => c.to_string(),
             }
         )
@@ -107,6 +107,7 @@ impl FromStr for Key {
 /// Multiple of these can be true depending on the inputted items.
 #[derive(Default, Clone, Copy, Debug, PartialEq)]
 #[allow(missing_docs)]
+#[allow(clippy::struct_excessive_bools)]
 pub struct Modifiers {
     pub ctrl: bool,
     pub shift: bool,
@@ -152,6 +153,7 @@ impl Display for Modifiers {
 
 impl Modifiers {
     /// Returns if any of the modifiers are active
+    #[must_use]
     pub fn any(&self) -> bool {
         self.ctrl || self.shift || self.alt || self.super_
     }
@@ -219,6 +221,7 @@ pub struct Input {
 
 impl Input {
     /// Create a new input with no modifiers and the given key
+    #[must_use]
     pub fn new(key: Key) -> Self {
         Self {
             key,
@@ -227,24 +230,28 @@ impl Input {
     }
 
     /// Set the input to have ctrl pressed
+    #[must_use]
     pub fn ctrl(mut self) -> Self {
         self.mods.set_ctrl(true);
         self
     }
 
     /// Set the input to have shift pressed
+    #[must_use]
     pub fn shift(mut self) -> Self {
         self.mods.set_shift(true);
         self
     }
 
     /// Set the input to have alt pressed
+    #[must_use]
     pub fn alt(mut self) -> Self {
         self.mods.set_alt(true);
         self
     }
 
     /// Set the input to have super pressed
+    #[must_use]
     pub fn super_(mut self) -> Self {
         self.mods.set_super(true);
         self

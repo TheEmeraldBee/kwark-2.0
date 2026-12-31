@@ -53,14 +53,14 @@ impl<E> Node<E> {
 
     fn get_desc(&self) -> Option<&str> {
         match self {
-            Self::Leaf { desc, .. } | Self::Node { desc, .. } => desc.as_ref().map(|x| x.as_str()),
+            Self::Leaf { desc, .. } | Self::Node { desc, .. } => desc.as_ref().map(String::as_str),
         }
     }
 
     fn register(&mut self, key: &[Input], event: E) {
         if key.is_empty() {
             if let Self::Leaf { event: e, .. } = self {
-                *e = event
+                *e = event;
             } else {
                 *self = Node::new_leaf(event);
             }
@@ -104,7 +104,6 @@ impl<E> Node<E> {
         match self {
             Self::Leaf { .. } => {
                 // Node doesn't exist
-                return;
             }
 
             Self::Node { children, .. } => {
@@ -122,13 +121,13 @@ impl<E> Node<E> {
         if keys.is_empty() {
             return match self {
                 Self::Leaf { event, desc } => {
-                    FollowResult::Event(event, desc.as_ref().map(|x| x.as_str()))
+                    FollowResult::Event(event, desc.as_ref().map(String::as_str))
                 }
                 Self::Node { desc, children } => FollowResult::Node {
-                    node_desc: desc.as_ref().map(|x| x.as_str()),
+                    node_desc: desc.as_ref().map(String::as_str),
                     children: children
                         .iter()
-                        .filter_map(|(input, x)| Some((*input, x.get_desc())))
+                        .map(|(input, x)| (*input, x.get_desc()))
                         .collect::<Vec<_>>(),
                 },
             };
@@ -136,7 +135,7 @@ impl<E> Node<E> {
         match self {
             Self::Leaf { .. } => FollowResult::Fail,
             Self::Node { children, .. } => {
-                for (input, child) in children.iter() {
+                for (input, child) in children {
                     if *input == keys[0] {
                         return child.follow(&keys[1..]);
                     }
@@ -180,6 +179,10 @@ impl<E> InputTree<E> {
     }
 
     /// Bind an event with a description to the key-set of input elements
+    ///
+    /// # Errors
+    ///
+    /// Returns a `InputParseError` when any one of the keys fails to parse.
     pub fn bind(
         &mut self,
         keys: &[&str],
@@ -187,7 +190,7 @@ impl<E> InputTree<E> {
         desc: Option<impl Into<String>>,
     ) -> Result<&mut Self, InputParseError> {
         let keys = keys
-            .into_iter()
+            .iter()
             .map(|x| x.parse::<Input>())
             .collect::<Result<Vec<_>, _>>()?;
 

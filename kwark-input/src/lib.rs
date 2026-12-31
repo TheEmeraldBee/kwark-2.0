@@ -28,15 +28,17 @@ impl Mode {
     /// # Panics
     ///
     /// Panics when the text for the mode is invalid
+    #[must_use]
     pub const fn new(input: &'static str) -> Self {
         let bytes = input.as_bytes();
         let mut i = 0;
 
         // Verify the mode name
         while i < bytes.len() {
-            if !bytes[i].is_ascii_lowercase() && !bytes[i].is_ascii_digit() {
-                panic!("Mode names must be `a-z` or `0..9` with no capital letters");
-            }
+            assert!(
+                !bytes[i].is_ascii_lowercase() && !bytes[i].is_ascii_digit(),
+                "Mode names must be `a-z` or `0..9` with no capital letters"
+            );
 
             i += 1;
         }
@@ -45,6 +47,7 @@ impl Mode {
     }
 
     /// Returns the name of the mode in a readable string
+    #[must_use]
     pub const fn name(&self) -> &'static str {
         self.0
     }
@@ -84,6 +87,7 @@ impl<E> InputState<E> {
     /// Creates a new input state with a default Normal mode input tree and no binds.
     ///
     /// The default mode is `Mode::NORMAL`
+    #[must_use]
     pub fn new() -> Self {
         Self {
             mode: Mode::NORMAL,
